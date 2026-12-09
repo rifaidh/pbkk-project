@@ -6,6 +6,10 @@
 
 Tournament Manager adalah aplikasi desktop Windows untuk membantu panitia turnamen esports mengelola pendaftaran tim, roster, jadwal, skor, dan klasemen dalam satu aplikasi. Proyek PBKK ini menggunakan turnamen VALORANT sebagai contoh dan menyimpan data operasional di SQL Server.
 
+<img width="800" alt="image" src="https://github.com/user-attachments/assets/319de55c-5e01-43b2-86f1-7eb27b45c017" />
+<img width="800" alt="image" src="https://github.com/user-attachments/assets/5c1843e5-c290-4a28-813a-fea0e32fe58d" />
+
+
 ### 1.1 Latar Belakang dan Tujuan
 
 Jika panitia mencatat peserta, jadwal, dan skor pada spreadsheet yang berbeda, mereka perlu mencocokkan data dan menghitung ulang klasemen setiap kali hasil berubah. Tournament Manager menghubungkan data tim dengan roster dan pertandingan. Panitia dapat mencatat hasil di halaman pertandingan, melihat peringkat berdasarkan hasil yang sudah selesai, dan mengekspor rekap untuk dibagikan.
