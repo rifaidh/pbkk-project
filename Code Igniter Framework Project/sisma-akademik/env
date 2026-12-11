@@ -1,0 +1,14 @@
+# Salin file ini ke .env sebelum menjalankan aplikasi.
+CI_ENVIRONMENT = development
+
+app.baseURL = 'http://localhost:8080/'
+app.indexPage = ''
+app.appTimezone = 'Asia/Jakarta'
+
+# MariaDB lokal dari XAMPP.
+database.default.hostname = 127.0.0.1
+database.default.port = 3306
+database.default.database = sisma_akademik
+database.default.username = root
+database.default.password = ''
+database.default.DBDriver = MySQLi
