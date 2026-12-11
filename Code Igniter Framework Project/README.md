@@ -2,7 +2,7 @@
 
 ## Bab I. Penerapan CodeIgniter pada Sisma Akademik
 
-[Direktori `sisma-akademik`](/sisma-akademik)
+[Direktori `sisma-akademik`](<sandbox:C:/Users/User/Documents/Kuliah/Semester 5/PBKK/Code Igniter Framework Project/sisma-akademik>)
 
 Sisma Akademik digunakan sebagai proyek latihan CodeIgniter 4. Hasilnya berupa aplikasi pengelolaan data mahasiswa, dosen, dan mata kuliah dengan unggah foto serta akses Admin dan Staf.
 
@@ -15,7 +15,7 @@ composer install
 if (-not (Test-Path .env)) { Copy-Item env .env }
 ```
 
-File `.env` mengatur mode `development`, URL `http://localhost:8080/`, dan koneksi ke database MariaDB `sisma_akademik` melalui driver `MySQLi`. Langkah impor database di phpMyAdmin dan cara menjalankan server dijelaskan pada Bab II.
+File `.env` mengatur mode `development`, URL `http://localhost:8080/`, dan koneksi ke database MariaDB `sisma_akademik` melalui driver `MySQLi`. Langkah migrasi, pengisian data demo, dan cara menjalankan server dijelaskan pada Bab II.
 
 ### 1.2 Router dan Controller
 
@@ -102,7 +102,7 @@ $routes->post($path . '/(:num)/hapus', $controller . '::delete/$1', ['filter' =>
 
 ## Bab II. Proyek Sisma Akademik
 
-[Direktori `sisma-akademik`](/sisma-akademik)
+[Direktori `sisma-akademik`](<sandbox:C:/Users/User/Documents/Kuliah/Semester 5/PBKK/Code Igniter Framework Project/sisma-akademik>)
 
 ### 2.1 Gambaran proyek
 
@@ -120,27 +120,34 @@ Aplikasi dibangun dengan **CodeIgniter 4.7**, **PHP 8.2+**, dan **Bootstrap 5** 
 | `app/Views/` dan `public/assets/sb-admin/` | View dashboard dan login, view daftar dan formulir yang dipakai bersama, layout utama, serta aset CSS dan JavaScript SB Admin. |
 | `app/Filters/AuthFilter.php` | Alias `auth` memeriksa sesi dan `auth:admin` melindungi route perubahan. Formulir POST menggunakan token CSRF. |
 | `app/Libraries/AcademicPhoto.php` dan `writable/uploads/akademik/` | Foto opsional berformat JPG, PNG, atau WebP, maksimal 2 MB dan 4000 × 4000 piksel. Berkas disimpan di luar folder publik. |
-| `app/Database/Migrations/`, `app/Database/Seeds/`, dan `sisma_akademik.sql` | Migrasi mendefinisikan tabel dan relasi. `DemoSeeder` menyiapkan data contoh dan akun demo. File SQL dipakai untuk impor di phpMyAdmin. |
+| `app/Database/Migrations/`, `app/Database/Seeds/`, dan `sisma_akademik.sql` | Migrasi mendefinisikan tabel dan relasi. `DemoSeeder` menyiapkan data contoh dan akun demo. File SQL memuat skema dan data awal proyek. |
 
 Database `sisma_akademik` memiliki empat tabel utama, yaitu `users`, `mahasiswa`, `dosen`, dan `mata_kuliah`. Relasi `mata_kuliah.dosen_id` menunjuk ke dosen pengampu. Dosen yang masih mengampu mata kuliah perlu dilepas atau diganti sebelum datanya dapat dihapus. Tabel `migrations` mencatat migrasi yang sudah diterapkan.
 
 ### 2.3 Panduan instalasi ulang di Windows
 
 **Prasyarat**  
-Siapkan folder proyek `sisma-akademik`, XAMPP dengan PHP 8.2 atau lebih baru, serta Composer jika folder `vendor` belum tersedia. PHP XAMPP memerlukan ekstensi `intl`, `mbstring`, `fileinfo`, dan `mysqli`.
+Siapkan folder proyek `sisma-akademik`, XAMPP dengan PHP 8.2 atau lebih baru, dan Composer. Pastikan perintah `php` dan `composer` tersedia di PowerShell. Aktifkan ekstensi `intl`, `mbstring`, `fileinfo`, dan `mysqli`.
 
-1. **Siapkan dependensi dan konfigurasi.** Buka PowerShell di folder `sisma-akademik`. Jika `vendor` belum ada, jalankan `composer install`. Buat `.env` dari template bila belum tersedia.
+1. **Siapkan dependensi dan konfigurasi.** Buka PowerShell di folder `sisma-akademik`. Jika folder `vendor` belum ada, jalankan `composer install`. Buat `.env` dari template bila belum tersedia.
 
    ```powershell
    if (-not (Test-Path .env)) { Copy-Item env .env }
    ```
 
-2. **Aktifkan XAMPP dan impor database.** Klik **Start** pada **Apache** dan **MySQL** di XAMPP Control Panel. Menu **MySQL** menjalankan MariaDB. Buka [http://localhost/phpmyadmin/](http://localhost/phpmyadmin/), lalu dari halaman utama pilih **Import** dan unggah `sisma_akademik.sql` dari folder proyek. File ini membuat database, tabel, data contoh, dan akun demo. Gunakan impor ini sekali pada instalasi baru yang belum memiliki database `sisma_akademik`.
-3. **Periksa koneksi.** Konfigurasi awal pada `.env` memakai host `127.0.0.1`, port `3306`, database `sisma_akademik`, driver `MySQLi`, serta akun MariaDB lokal `root` dengan kata sandi kosong. Sesuaikan host, port, atau kredensial bila pengaturan XAMPP berbeda.
-4. **Jalankan aplikasi.** Dari PowerShell di folder proyek, jalankan perintah berikut dan buka [http://localhost:8080](http://localhost:8080/).
+2. **Siapkan database kosong.** Jalankan **Apache** dan **MySQL** di XAMPP. Untuk instalasi baru, buat database `sisma_akademik` di [phpMyAdmin](http://localhost/phpmyadmin/). Database kosong juga bisa dibuat dari terminal dengan `php spark db:create sisma_akademik`.
+3. **Periksa `.env`.** Pastikan `database.default.database` berisi `sisma_akademik` dan `CI_ENVIRONMENT` bernilai `development` untuk menjalankan `DemoSeeder`. Konfigurasi bawaan memakai MariaDB di `127.0.0.1:3306`, driver `MySQLi`, serta akun lokal `root` dengan kata sandi kosong. Sesuaikan pengaturan tersebut dengan instalasi XAMPP setempat.
+4. **Jalankan migrasi dan seeder.** Perintah pertama membuat tabel dan relasi. Perintah kedua mengisi akun Admin dan Staf serta data contoh mahasiswa, dosen, dan mata kuliah.
 
    ```powershell
-   & C:/xampp/php/php.exe spark serve
+   php spark migrate
+   php spark db:seed DemoSeeder
+   ```
+
+5. **Jalankan aplikasi.** Dari folder proyek, jalankan perintah berikut dan buka [http://localhost:8080/](http://localhost:8080/).
+
+   ```powershell
+   php spark serve
    ```
 
 Untuk mempertahankan data lama saat pindah instalasi, ekspor database yang sedang dipakai lewat phpMyAdmin dan cadangkan folder `writable/uploads/akademik`. Pulihkan keduanya menggunakan hasil cadangan tersebut.
@@ -158,7 +165,7 @@ Pengujian proyek pada MariaDB 10.4.32 mencakup impor data, login, CRUD, unggah d
 
 ## Bab III. Proyek NOMAD
 
-[Direktori `toko-online`](toko-online)
+[Direktori `toko-online`](<sandbox:C:/Users/User/Documents/Kuliah/Semester 5/PBKK/Code Igniter Framework Project/toko-online>)
 
 ### 3.1 Gambaran proyek
 
@@ -174,14 +181,22 @@ Checkout dapat dilakukan sebagai tamu atau dengan akun pembeli. Setiap pesanan m
 | Bootstrap 5.2.3 dan SB Admin 7.0.7 | Dasar tampilan storefront dan panel admin, dengan penyesuaian di `shop.css`. |
 | JavaScript | Menambah produk ke keranjang dan memperbarui badge tanpa memuat ulang halaman. |
 | MariaDB dan MySQLi | Menyimpan akun, produk, kategori, pesanan, rincian pesanan, dan sesi pengguna. |
-| Composer, XAMPP, dan phpMyAdmin | Composer memasang dependensi. XAMPP menjalankan MariaDB dan Apache. phpMyAdmin dipakai untuk mengimpor database. |
+| Composer, XAMPP, dan phpMyAdmin | Composer memasang dependensi. XAMPP menjalankan MariaDB dan Apache. phpMyAdmin dipakai untuk membuat dan memeriksa database lokal. |
 
-### 3.3 Tahapan pembuatan
+### 3.3 Fitur aplikasi
 
-1. Menyiapkan proyek CodeIgniter, konfigurasi `.env`, dan skema MariaDB dengan empat produk contoh.
-2. Membuat route, model, controller, serta tampilan terpisah untuk pembeli dan admin. Menghubungkan katalog dengan pencarian, filter kategori, dan keranjang berbasis sesi.
-3. Membuat checkout yang memvalidasi nama penerima, WhatsApp, alamat, harga, dan stok. Pesanan, rincian barang, dan pengurangan stok disimpan dalam satu transaksi.
-4. Menambahkan akun pembeli dan admin, pembatasan akses berdasarkan peran, CRUD produk, unggah foto, serta perubahan status pesanan. Pesanan baru berstatus `Pending`. Pembatalan mengembalikan stok dan omzet hanya menghitung pesanan `Completed`.
+#### Storefront pembeli
+
+- **Katalog dan detail produk.** Pembeli bisa mencari produk, memfilter kategori, serta melihat harga dalam Rupiah dan stok yang tersedia.
+- **Keranjang belanja.** Pembeli bisa menambah produk, mengubah jumlah, menghapus item, atau mengosongkan keranjang. Jumlah item pada navbar diperbarui saat produk ditambahkan.
+- **Checkout dan invoice.** Pembeli bisa checkout sebagai tamu atau melalui akun. Aplikasi memvalidasi data penerima, harga, dan stok sebelum menyimpan pesanan. Invoice berformat `INV-YYYYMMDD-XXXXX` bisa dicetak.
+- **Akun dan riwayat pesanan.** Pembeli dapat mendaftar, masuk, dan melihat riwayat pesanan yang dibuat setelah masuk ke akun.
+
+#### Panel admin
+
+- **Pengelolaan produk.** Admin dapat menambah, mengedit, dan mengarsipkan produk serta mengunggah foto. Produk yang diarsipkan hilang dari katalog, sementara rincian pesanan lama tetap tersedia.
+- **Pengelolaan pesanan dan stok.** Admin dapat melihat rincian pesanan dan mengubah status `Pending`, `Processing`, `Completed`, atau `Cancelled`. Checkout mengurangi stok, dan pembatalan mengembalikannya.
+- **Dashboard penjualan.** Admin dapat melihat jumlah pesanan masuk, jumlah produk aktif, dan omzet dari pesanan berstatus `Completed`.
 
 ### 3.4 Struktur kode
 
@@ -194,7 +209,9 @@ Checkout dapat dilakukan sebagai tamu atau dengan akun pembeli. Setiap pesanan m
 | `app/Libraries/` | `ShopCart.php` untuk keranjang dan `OrderService.php` untuk transaksi serta stok. |
 | `app/Views/shop/` dan `app/Views/admin/` | Template halaman pembeli dan admin. |
 | `app/Commands/CreateAdmin.php` | Perintah Spark untuk membuat akun admin. |
-| `database/toko_online.sql` | Skema database `toko_online` dan data katalog contoh. |
+| `app/Database/Migrations/` | Skema tabel NOMAD untuk `php spark migrate`. |
+| `app/Database/Seeds/NomadCatalogSeeder.php` | Kategori dan empat produk contoh. |
+| `database/toko_online.sql` | File SQL berisi skema database `toko_online` dan data katalog contoh. |
 | `public/assets/` dan `public/uploads/products/` | CSS, JavaScript, aset visual, dan foto produk. |
 
 #### Cuplikan kode
@@ -217,18 +234,23 @@ $order = (new OrderService())->place($data, $cart->quantities(), $checkout['pric
 
 ### 3.5 Cara menjalankan di desktop Windows
 
-1. Siapkan **XAMPP dengan PHP 8.2 atau lebih baru** dan **Composer**. Pastikan `php -v` dan `composer --version` bisa dijalankan di PowerShell. PHP perlu mengaktifkan ekstensi `intl`, `mbstring`, `mysqli`, dan `fileinfo`.
-2. Di XAMPP Control Panel, nyalakan **Apache** dan **MySQL**. Buka [phpMyAdmin](http://localhost/phpmyadmin/), lalu gunakan tab **Import** di halaman utama untuk mengimpor `database/toko_online.sql`. File ini membuat database dan mengisi katalog awal.
-3. Buka PowerShell di folder `toko-online`. Untuk instalasi baru, jalankan perintah berikut. Jika sudah punya `.env`, pertahankan file tersebut dan sesuaikan isinya.
+1. **Siapkan lingkungan.** Gunakan XAMPP dengan PHP 8.2 atau lebih baru dan Composer. Pastikan `php -v` dan `composer --version` bisa dijalankan di PowerShell. Aktifkan ekstensi `intl`, `mbstring`, `mysqli`, dan `fileinfo`.
+2. **Siapkan aplikasi.** Buka PowerShell di folder `toko-online`, pasang dependensi, lalu salin konfigurasi contoh jika `.env` belum ada.
 
    ```powershell
    composer install --no-dev
-   Copy-Item .env.example .env
+   if (-not (Test-Path .env)) { Copy-Item .env.example .env }
    ```
 
-   Konfigurasi contoh memakai MariaDB di `127.0.0.1:3306`, database `toko_online`, dan akun `root` dengan kata sandi kosong untuk setup lokal bawaan XAMPP. Sesuaikan pengaturan database di `.env` dengan komputer masing-masing.
+3. **Siapkan database kosong.** Jalankan **Apache** dan **MySQL** di XAMPP. Untuk instalasi baru, buat database `toko_online` di [phpMyAdmin](http://localhost/phpmyadmin/) atau jalankan `php spark db:create toko_online`. Pastikan `database.default.database` di `.env` menunjuk ke nama yang sama. Konfigurasi contoh memakai MariaDB di `127.0.0.1:3306` dan akun lokal `root` dengan kata sandi kosong. Sesuaikan pengaturan jika instalasi XAMPP berbeda.
+4. **Jalankan migrasi dan seeder.** Migrasi membuat tabel NOMAD. `NomadCatalogSeeder` mengisi kategori dan empat produk contoh.
 
-4. Buat akun admin. Ganti `admin@example.test` dengan email admin yang ingin dipakai. Gunakan kata sandi sepanjang 12 hingga 72 byte.
+   ```powershell
+   php spark migrate
+   php spark db:seed NomadCatalogSeeder
+   ```
+
+5. **Buat akun admin.** Ganti `admin@example.test` dengan email admin yang ingin dipakai. Gunakan kata sandi sepanjang 12 hingga 72 byte.
 
    ```powershell
    $password = Read-Host 'Kata sandi admin' -AsSecureString
@@ -237,7 +259,7 @@ $order = (new OrderService())->place($data, $cart->quantities(), $checkout['pric
    Remove-Item Env:SHOP_ADMIN_PASSWORD
    ```
 
-5. Jalankan server aplikasi. Biarkan terminal ini terbuka selama aplikasi digunakan.
+6. **Jalankan server aplikasi.** Biarkan terminal terbuka selama aplikasi digunakan.
 
    ```powershell
    php spark serve --port 8092
