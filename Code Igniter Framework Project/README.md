@@ -166,7 +166,7 @@ Pengujian proyek pada MariaDB 10.4.32 mencakup impor data, login, CRUD, unggah d
 
 ## Bab III. Proyek NOMAD
 
-[Direktori `toko-online`](/toko-online)
+[Direktori `toko-online`](./toko-online)
 
 ### 3.1 Gambaran proyek
 
