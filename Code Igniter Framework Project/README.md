@@ -2,7 +2,6 @@
 
 ## Bab I. Penerapan CodeIgniter pada Sisma Akademik
 
-[Direktori `sisma-akademik`](<sandbox:C:/Users/User/Documents/Kuliah/Semester 5/PBKK/Code Igniter Framework Project/sisma-akademik>)
 
 Sisma Akademik digunakan sebagai proyek latihan CodeIgniter 4. Hasilnya berupa aplikasi pengelolaan data mahasiswa, dosen, dan mata kuliah dengan unggah foto serta akses Admin dan Staf.
 
@@ -102,12 +101,14 @@ $routes->post($path . '/(:num)/hapus', $controller . '::delete/$1', ['filter' =>
 
 ## Bab II. Proyek Sisma Akademik
 
-[Direktori `sisma-akademik`](<sandbox:C:/Users/User/Documents/Kuliah/Semester 5/PBKK/Code Igniter Framework Project/sisma-akademik>)
+[Direktori `sisma-akademik`](/sisma-akademik)
 
 ### 2.1 Gambaran proyek
 
 Sisma Akademik adalah aplikasi web untuk mengelola data mahasiswa, dosen, dan mata kuliah. Dashboard menampilkan jumlah data tiap modul, mahasiswa yang baru ditambahkan, dan ringkasan jumlah mahasiswa per program studi. Ketiga modul menyediakan daftar, pencarian, dan paginasi. Admin dapat menambah, mengubah, dan menghapus data, sedangkan staf memiliki akses baca.
-
+  
+<img width="800" alt="Screenshot 2026-12-11 201616" src="https://github.com/user-attachments/assets/2cd117e1-5d5c-4c8f-9196-4506d2939660" />
+  
 Aplikasi dibangun dengan **CodeIgniter 4.7**, **PHP 8.2+**, dan **Bootstrap 5** melalui template **SB Admin 7**. Data disimpan di **MariaDB** melalui driver **MySQLi**. Database lokal dijalankan oleh XAMPP dan dapat dikelola melalui phpMyAdmin.
 
 ### 2.2 Struktur kode dan basis data
@@ -165,12 +166,14 @@ Pengujian proyek pada MariaDB 10.4.32 mencakup impor data, login, CRUD, unggah d
 
 ## Bab III. Proyek NOMAD
 
-[Direktori `toko-online`](<sandbox:C:/Users/User/Documents/Kuliah/Semester 5/PBKK/Code Igniter Framework Project/toko-online>)
+[Direktori `toko-online`](/toko-online)
 
 ### 3.1 Gambaran proyek
 
 NOMAD adalah aplikasi toko online perlengkapan outdoor di folder `toko-online`. Aplikasi memiliki dua area. Pembeli memakai storefront untuk melihat katalog, memfilter kategori, mencari produk, mengatur keranjang, dan melakukan checkout. Admin memakai panel terpisah untuk mengelola produk, mengunggah foto, melihat rincian pesanan, dan memperbarui statusnya.
 
+<img width="800" alt="image" src="https://github.com/user-attachments/assets/8844c217-f880-4aba-88c3-efb353c26eb0" />
+  
 Checkout dapat dilakukan sebagai tamu atau dengan akun pembeli. Setiap pesanan memiliki invoice yang dapat dicetak dengan format `INV-YYYYMMDD-XXXXX`. Pesanan yang dibuat saat pembeli masuk tersimpan di riwayat akunnya.
 
 ### 3.2 Framework dan teknologi
@@ -197,7 +200,9 @@ Checkout dapat dilakukan sebagai tamu atau dengan akun pembeli. Setiap pesanan m
 - **Pengelolaan produk.** Admin dapat menambah, mengedit, dan mengarsipkan produk serta mengunggah foto. Produk yang diarsipkan hilang dari katalog, sementara rincian pesanan lama tetap tersedia.
 - **Pengelolaan pesanan dan stok.** Admin dapat melihat rincian pesanan dan mengubah status `Pending`, `Processing`, `Completed`, atau `Cancelled`. Checkout mengurangi stok, dan pembatalan mengembalikannya.
 - **Dashboard penjualan.** Admin dapat melihat jumlah pesanan masuk, jumlah produk aktif, dan omzet dari pesanan berstatus `Completed`.
-
+  
+<img width="800" alt="image" src="https://github.com/user-attachments/assets/815e86d0-09a2-4d9b-bc43-9b0883853274" />
+  
 ### 3.4 Struktur kode
 
 | Lokasi | Isi |
