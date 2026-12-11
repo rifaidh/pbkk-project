@@ -101,7 +101,7 @@ $routes->post($path . '/(:num)/hapus', $controller . '::delete/$1', ['filter' =>
 
 ## Bab II. Proyek Sisma Akademik
 
-[Direktori `sisma-akademik`](/sisma-akademik)
+[Direktori `sisma-akademik`](./sisma-akademik)
 
 ### 2.1 Gambaran proyek
 
