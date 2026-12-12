@@ -1,0 +1,110 @@
+:root {
+    --ink: #242424;
+    --muted: #595959;
+    --accent: #6b40b8;
+    --accent-hover: #55318f;
+    --accent-rgb: 107, 64, 184;
+    --accent-soft: #f3edf9;
+    --paper: #fafafa;
+    --line: #e5e5e5;
+    --surface: #f2f2f2;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+a { color: var(--accent); }
+a:hover { color: var(--accent-hover); }
+.site-header, .site-footer { background: #fff; border-color: var(--line); border-style: solid; border-width: 0 0 1px; }
+.site-footer { border-width: 1px 0 0; }
+.site-nav, .brand { display: flex; align-items: center; gap: .75rem; }
+.site-nav { flex-wrap: wrap; }
+.site-nav a, .site-footer a { text-decoration: none; }
+.site-nav a:not(.btn), .site-footer a { color: var(--ink); }
+.site-nav a:not(.btn):hover, .site-footer a:hover { text-decoration: underline; }
+.brand { font-size: 1.2rem; font-weight: 750; }
+.brand-mark { display: grid; place-items: center; width: 2rem; height: 2rem; background: var(--accent); color: white; border-radius: .55rem; font-weight: 750; }
+.btn-primary {
+    --bs-btn-bg: var(--accent);
+    --bs-btn-border-color: var(--accent);
+    --bs-btn-hover-bg: var(--accent-hover);
+    --bs-btn-hover-border-color: var(--accent-hover);
+    --bs-btn-active-bg: var(--accent-hover);
+    --bs-btn-active-border-color: var(--accent-hover);
+    --bs-btn-disabled-bg: var(--accent);
+    --bs-btn-disabled-border-color: var(--accent);
+    --bs-btn-focus-shadow-rgb: var(--accent-rgb);
+}
+.hero { background: var(--accent-soft); border-radius: 1.5rem; overflow: hidden; }
+.hero-copy { padding: clamp(1.5rem, 4.5vw, 4rem); }
+.hero h1, .display-title { font-size: clamp(2.2rem, 5vw, 4rem); font-weight: 800; line-height: 1.05; letter-spacing: -.055em; }
+.hero h1 span { color: var(--accent); }
+.hero p, .about-intro p, .contact-intro p { color: var(--muted); }
+.hero-search { max-width: 28rem; }
+.hero-search .form-control { min-width: 0; }
+.hero-image { position: relative; min-height: 23rem; isolation: isolate; background: #d4bde9; }
+.hero-visual { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; mix-blend-mode: luminosity; }
+.category-link { background: #fff; border: 1px solid var(--line); color: var(--ink); text-decoration: none; border-radius: .85rem; padding: 1rem 1.1rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; font-weight: 700; }
+.category-link:hover { color: var(--accent); text-decoration: underline; }
+.category-link span { color: var(--accent); }
+.panel, .product-card { border: 1px solid var(--line); border-radius: .8rem; background: white; }
+.product-media { aspect-ratio: 4 / 3; display: grid; place-items: center; background: var(--surface); color: var(--muted); overflow: hidden; }
+.product-media img { height: 100%; width: 100%; object-fit: cover; }
+.product-card { overflow: hidden; }
+.product-card .card-title { text-decoration: none; color: var(--ink); font-weight: 700; }
+.product-card .card-title:hover { text-decoration: underline; }
+.product-card .price, .price { color: var(--accent); font-weight: 750; }
+.table { --bs-table-bg: #fff; }
+.table td, .table th { padding: .8rem .9rem; }
+.table thead th { color: var(--muted); background: var(--surface); }
+.form-label { font-weight: 600; }
+.form-control:focus, .form-select:focus { border-color: var(--accent); box-shadow: 0 0 0 .18rem rgba(var(--accent-rgb), .18); }
+.pagination {
+    --bs-pagination-color: var(--accent);
+    --bs-pagination-hover-color: var(--accent-hover);
+    --bs-pagination-focus-color: var(--accent-hover);
+    --bs-pagination-focus-box-shadow: 0 0 0 .18rem rgba(var(--accent-rgb), .18);
+    --bs-pagination-active-bg: var(--accent);
+    --bs-pagination-active-border-color: var(--accent);
+}
+.thumb { width: 52px; height: 46px; object-fit: cover; border-radius: .35rem; }
+.h-title { font-weight: 750; letter-spacing: -.035em; }
+.fit-form { max-width: 680px; }
+.chart-bar { height: .6rem; border-radius: .5rem; background: var(--accent); }
+.checkout-address[hidden] { display: none; }
+.about-intro, .about-steps, .contact-form, .contact-channels, .support-strip {
+    padding: clamp(1.25rem, 3.5vw, 2.75rem);
+    border-radius: 1.25rem;
+}
+.about-intro { background: var(--accent-soft); }
+.about-intro .lead, .contact-intro .lead { max-width: 38rem; }
+.about-order { background: #fff; border-radius: 1rem; padding: clamp(1.2rem, 3vw, 2rem); }
+.about-order li { position: relative; display: flex; gap: .9rem; padding-bottom: 1rem; }
+.about-order li:not(:last-child)::before { position: absolute; top: 1.05rem; bottom: 0; left: .4rem; width: 2px; background: var(--line); content: ""; }
+.about-order li:last-child { padding-bottom: 0; }
+.about-order p { margin-bottom: 0; font-size: .95rem; }
+.status-dot { width: .9rem; height: .9rem; border-radius: 50%; margin-top: .3rem; flex: 0 0 auto; background: var(--accent); }
+.about-category { padding: 1.4rem; border-radius: 1rem; }
+.about-category p, .support-strip p, .contact-channels p { color: var(--muted); }
+.step-number { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: .65rem; background: var(--accent-soft); color: var(--accent); font-weight: 750; }
+.about-faq details { padding: 1rem 0; border-top: 1px solid var(--line); }
+.about-faq details:last-child { border-bottom: 1px solid var(--line); }
+.about-faq summary { cursor: pointer; font-weight: 700; }
+.about-faq details p { color: var(--muted); margin: .6rem 0 0; }
+.support-strip { background: var(--surface); }
+.contact-channel { background: var(--surface); border-radius: .75rem; padding: .85rem 1rem; margin-bottom: .75rem; overflow-wrap: anywhere; }
+.contact-channel dt { font-size: .875rem; color: var(--muted); }
+.contact-channel dd { font-weight: 700; }
+@media (max-width: 767px) {
+    .hero-image { min-height: 0; aspect-ratio: 4 / 3; }
+}
+@media (max-width: 575px) {
+    .site-nav { align-items: flex-start; }
+    .site-nav > div { width: 100%; }
+}
