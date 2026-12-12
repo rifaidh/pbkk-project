@@ -117,7 +117,3 @@ Jalankan `php spark migrate`, lalu login sebagai admin atau operator dan buka **
 | Buka laporan pada tanggal transaksi | Nilai transaksi dan produk terlaris tampil |
 
 Pada pengujian lokal dengan salinan MariaDB 10.4.32, migrasi berhasil melengkapi lima tabel awal dan seeder menghasilkan 15 produk. Skema SQL juga berhasil diimpor dua kali ke database kosong. Uji HTTP mencakup alur dari pendaftaran sampai laporan, termasuk otorisasi, validasi upload, penolakan checkout saat stok berubah, dan pengembalian stok saat pembatalan.
-
-## Deployment
-
-Gunakan document root `public/`, PHP yang memenuhi persyaratan `composer.json`, dan MariaDB. Set `CI_ENVIRONMENT = production`, `app.baseURL` HTTPS, `app.forceGlobalSecureRequests = true`, dan `cookie.secure = true`. Gunakan akun database khusus. Siapkan izin tulis untuk `writable/` dan `public/uploads/products/`. Jalankan migrasi dengan akun yang memiliki izin skema, buat akun admin lokal dengan password unik, dan pastikan akun demo tidak ikut dipindahkan ke production.
