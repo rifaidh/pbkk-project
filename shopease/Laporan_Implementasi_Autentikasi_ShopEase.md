@@ -49,9 +49,11 @@ protected $useTimestamps = true;
 ### Registrasi
 
 `register()` menampilkan formulir dan `store()` memproses kiriman. Nama minimal tiga karakter, email harus valid dan unik, password minimal delapan karakter, serta konfirmasi harus sama. Nomor telepon dan alamat bersifat opsional. Email dinormalisasi dengan menghapus spasi di kedua ujung dan mengubahnya menjadi huruf kecil. Saat validasi gagal, isian non-password dikembalikan ke formulir.
-
+  
+<img width="800" alt="image" src="https://github.com/user-attachments/assets/07d09ee8-db45-4712-8861-39ca3e337557" />
+  
 Setelah validasi, controller menyimpan hash password dan menetapkan role `customer` langsung dari server. Registrasi yang berhasil mengarahkan pengguna ke `/login`.
-
+    
 ~~~php
 $id = (new UserModel($db))->insert([
     'name' => $data['name'],
