@@ -5,7 +5,9 @@
 ## 1. Tujuan dan hasil pekerjaan
 
 Modul Product Management memungkinkan admin dan operator menambah, melihat, mengubah, dan menghapus kategori serta produk. Staf dapat mengatur harga, jumlah stok, status produk, dan beberapa gambar per produk. Daftar produk menyediakan ringkasan katalog, pencarian nama, filter kategori dan stok, serta pembagian halaman. Customer dapat melihat foto produk lewat katalog dan halaman detail sesuai status produk.
-
+  
+<img width="800" alt="image" src="https://github.com/user-attachments/assets/e1fd4f7a-fb2c-4e83-985e-e9f32066a7d0" />
+  
 ## 2. Database dan relasi
 
 Implementasi memakai database `db_shopease` dan primary key `id` dari skema ShopEase yang sudah digunakan oleh keranjang dan pesanan. Hubungan kategori dan produk memakai `products.category_id`. Hubungan produk dan galeri memakai `product_images.product_id`.
@@ -83,6 +85,9 @@ $routes->post('products/(:num)/images/(:num)/delete', 'ProductController::remove
 
 Rute edit dalam contoh HOL, seperti `/admin/products/edit/{id}`, juga tersedia.
 
+<img width="800" alt="image" src="https://github.com/user-attachments/assets/bdf00983-5947-470d-8adc-ea1f5988ff6f" />
+<img width="800" alt="image" src="https://github.com/user-attachments/assets/d0f74cf2-056c-44ac-add0-5ba4e82d4400" />
+  
 ## 6. Pencarian, stok, dan galeri gambar
 
 Daftar produk memuat 15 baris per halaman. Parameter `q` mencari nama produk, `category` menyaring kategori, dan `stock` menyaring stok. Filter tetap terbawa saat berpindah halaman. Stok 1–5 unit ditandai rendah, sedangkan stok 0 ditandai habis. Ringkasan katalog menampilkan jumlah kategori, total produk, produk aktif, dan produk nonaktif.
