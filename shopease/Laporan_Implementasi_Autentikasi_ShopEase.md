@@ -5,7 +5,8 @@ Implementasi menggunakan CodeIgniter 4, MariaDB melalui MySQLi, dan Bootstrap 5 
 ## 1. Tujuan dan hasil pekerjaan
 
 Modul autentikasi mencakup registrasi customer, login, pengelolaan sesi, pembatasan akses berdasarkan role, dan logout. Pengguna publik dapat mendaftar dan masuk dari storefront. Admin dan operator menggunakan halaman kerja yang sudah tersedia di ShopEase sesuai izin masing-masing.
-
+<img width="800" alt="image" src="https://github.com/user-attachments/assets/f8697857-dd9a-4eed-a8f7-e869d17a2348" />
+  
 ## 2. Database dan konfigurasi koneksi
 
 Aplikasi memakai database `db_shopease` serta tabel `users` yang sudah tersedia. Panduan memakai primary key `id_user`. Implementasi memakai `users.id` karena kolom ini sudah menjadi rujukan foreign key pada keranjang, pesanan, dan tabel terkait. Email memiliki indeks unik dan password disimpan dalam kolom `VARCHAR(255)`.
