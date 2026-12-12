@@ -4,7 +4,7 @@ ShopEase adalah aplikasi toko online untuk menelusuri produk, membuat pesanan, m
 
 **Teknologi.** PHP 8.2+, CodeIgniter 4.7, MariaDB, Composer, Bootstrap 5.2, CSS, dan JavaScript. Implementasi menggunakan pola MVC.
 
-## 1. Tahapan pembuatan berdasarkan Hands-on Lab
+## 1. Tahapan pembuatan
 
 | Praktikum | Pengerjaan dan hasil |
 | --- | --- |
@@ -22,7 +22,11 @@ ShopEase adalah aplikasi toko online untuk menelusuri produk, membuat pesanan, m
 | 12. Pengujian dan deployment | Menyiapkan skenario uji alur belanja, otorisasi, validasi file, stok, dan laporan. Konfigurasi deployment dijelaskan pada bagian akhir. |
 
 ## 2. Halaman dan hak akses
-
+  
+<img width="800" alt="image" src="https://github.com/user-attachments/assets/4c6573dc-1d80-45b0-958d-7e4fef29aff4" />
+<img width="800" alt="image" src="https://github.com/user-attachments/assets/a1907ab0-fa52-4a27-904f-b0abb30ecbe5" />
+<img width="800" alt="image" src="https://github.com/user-attachments/assets/703266b8-0dce-4a23-be59-bff19760f4b4" />
+  
 | Akses | Halaman | Fungsi |
 | --- | --- | --- |
 | Publik | Beranda `/` dan Tentang `/about` | Pencarian produk, kategori, produk pilihan, panduan belanja, dan FAQ. |
