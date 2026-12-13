@@ -52,7 +52,9 @@ Route::get('/halo', function () {
     return 'Halo, bro';
 });
 ```
-
+  
+<img width="400" alt="image" src="https://github.com/user-attachments/assets/d328c739-95c1-4037-b78d-f849859bf09b" />
+  
 Saat browser membuka `/halo`, Laravel menjalankan fungsi pada route tersebut dan mengirim teks **Halo, bro** sebagai respons.
 
 ## 4. Menampilkan “halo juga, bro” lewat controller dan view
@@ -95,7 +97,9 @@ Laravel mencari view tersebut di `resources/views/halo_juga.blade.php`. Teks hal
 ```
 
 Alurnya dimulai saat browser membuka `/halo-juga`. Laravel mencocokkan URL dengan route, memanggil `SiteController::haloJuga()`, lalu merender template dan mengirim HTML ke browser.
-
+  
+<img width="400" alt="image" src="https://github.com/user-attachments/assets/db2fa634-745a-4ca7-8e5e-b4cfa7075b7c" />
+  
 ## 5. Menjalankan dan memeriksa hasil
 
 Dari folder `laravel-hello-world`, jalankan server lokal.
