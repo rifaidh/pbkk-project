@@ -11,7 +11,7 @@ composer create-project "laravel/laravel:12.*" laravel-hello-world
 cd laravel-hello-world
 ```
 
-Pada percobaan awal, Composer sudah membuat folder proyek, tetapi pemasangan dependensi berhenti karena versi Laravel Pint yang dipilih membutuhkan PHP 8.3. Untuk latihan ini, Pint sebagai alat pemformat kode dilepas dari dependensi pengembangan, lalu pemasangan dilanjutkan dari folder proyek.
+Pada percobaan awal, Composer sudah membuat folder proyek, tetapi pemasangan dependensi berhenti karena versi Laravel Pint yang dipilih membutuhkan PHP 8.3. Untuk latihan ini, Pint sebagai alat pemformat kode dilepas dari dependensi pengembangan, lalu pemasangan dilanjutkan dari folder proyek. Kamu bisa skip tahap ini jika pemasangan depedensi semua tanpa mengirimkan pesan error
 
 ```powershell
 composer remove laravel/pint --dev --no-update
